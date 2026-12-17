@@ -1,0 +1,78 @@
+---
+layout: profile
+title: "Talks & recognition"
+description: "Dongxie Wen’s research talks, conference service, awards and scholarships."
+section: events
+style: campus
+window_title: Events
+permalink: /events/
+---
+{% assign talk_paper = site.publications | where: 'permalink', '/publication/dyadic-block-sketching/' | first %}
+<h1 class="campus-heading">Talks &amp; recognition</h1>
+<div class="campus-events">
+  <article class="campus-talk" id="talk">
+    <a class="campus-photo" data-zoom href="{{ '/images/beyond/speaking-large.webp' | relative_url }}" data-caption="ICLR 2026 Pre-talk · BAAI Community × DeepTech · 14 April 2026">
+      <img src="{{ '/images/beyond/speaking.webp' | relative_url }}" alt="Dongxie Wen speaking at the ICLR 2026 Pre-talk" width="960" height="640">
+    </a>
+    <div>
+      <p class="campus-date"><time datetime="2026-04-14">14 Apr 2026</time> · ICLR 2026 Pre-talk</p>
+      <h2>{{ talk_paper.title | escape }}</h2>
+      <p>I presented our work on <strong>dyadic block sketching</strong> at a session hosted by BAAI Community and DeepTech.</p>
+      <div class="campus-links">
+        <img class="campus-host" src="{{ '/images/institutions/baai-community.svg' | relative_url }}" alt="BAAI Community" width="109" height="31">
+        <a href="{{ talk_paper.talkurl | escape }}" target="_blank" rel="noopener">Event page ↗</a>
+        <a href="{{ talk_paper.permalink | relative_url }}">Read the paper →</a>
+      </div>
+    </div>
+  </article>
+  <h2 class="campus-subtitle">Awards &amp; service</h2>
+  <div class="campus-awards">
+    <article class="campus-award" id="neurips">
+      <a class="campus-mark" href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer" target="_blank" rel="noopener">
+        <img class="campus-neurips" src="{{ '/images/institutions/neurips.svg' | relative_url }}" alt="NeurIPS" width="36" height="36">
+      </a>
+      <div>
+        <p class="campus-date">2026 · NeurIPS</p>
+        <h3><mark>Top Reviewer</mark></h3>
+        <p>Main Track</p>
+        <a href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer" target="_blank" rel="noopener">Reviewer list ↗</a>
+      </div>
+    </article>
+    <article class="campus-award" id="ijcai">
+      <span class="campus-mark">
+        <img src="{{ '/images/institutions/ijcai.png' | relative_url }}" alt="IJCAI" width="3567" height="923">
+      </span>
+      <div>
+        <p class="campus-date">2025 · IJCAI</p>
+        <h3>Session Chair</h3>
+        <p>ML: Generalization and Optimization<br>Guangzhou satellite event</p>
+        <div class="campus-links">
+          <a data-zoom href="{{ '/images/recognition/ijcai-2025-session-chair.png' | relative_url }}" data-caption="IJCAI 2025 · Session Chair · Guangzhou satellite event">Certificate</a>
+          <a href="{{ '/publication/2025-08-01-FORKS' | relative_url }}">My IJCAI paper →</a>
+        </div>
+      </div>
+    </article>
+    <article class="campus-award" id="vldb">
+      <a class="campus-mark" href="https://www.vldb.org/2024/" target="_blank" rel="noopener">
+        <img src="{{ '/images/institutions/vldb-2024.png' | relative_url }}" alt="VLDB 2024 Guangzhou" width="2145" height="1570">
+      </a>
+      <div>
+        <p class="campus-date">2024 · VLDB</p>
+        <h3><mark>Best Paper Candidate Award</mark></h3>
+        <p>Optimal Matrix Sketching over Sliding Windows</p>
+        <a href="{{ '/publication/2024-07-20-DSFD' | relative_url }}">Read the paper →</a>
+      </div>
+    </article>
+    <article class="campus-award" id="scholarship">
+      <a class="campus-mark" href="https://www.ruc.edu.cn/" target="_blank" rel="noopener">
+        <img class="campus-seal" src="{{ '/images/institutions/ruc.png' | relative_url }}" alt="Renmin University of China emblem" width="924" height="301">
+      </a>
+      <div>
+        <p class="campus-date">2024, 2025, 2026 · RUC</p>
+        <h3>Academic Excellence Scholarship</h3>
+        <p>Renmin University of China</p>
+        <a href="{{ '/experience/' | relative_url }}">Academic journey →</a>
+      </div>
+    </article>
+  </div>
+</div>

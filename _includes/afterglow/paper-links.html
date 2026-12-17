@@ -1,0 +1,9 @@
+<div class="reference-links">
+  {% assign fields = 'paperurl,codeurl,preprinturl,talkurl,blogurl' | split: ',' %}
+  {% assign labels = 'Paper,Code,arXiv,Talk,Blog' | split: ',' %}
+  {% for field in fields %}
+    {% if include.paper[field] %}
+      <a href="{{ include.paper[field] | escape }}" target="_blank" rel="noopener">{{ labels[forloop.index0] }} <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  {% endfor %}
+</div>

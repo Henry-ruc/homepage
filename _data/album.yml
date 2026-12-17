@@ -1,0 +1,27 @@
+# Caption order sets the print order. Unlisted photos follow in beyond.json order.
+travel:
+  label: Travel
+  captions:
+    lakeside-village: Clouds over the village
+    shrine-walk: Vermilion gates
+    mountain-lake: Across the lake
+    stone-courtyard: A patch of shade
+    river-boat: Around the bend
+    city-stairway: Down the steps
+    city-overlook: Above the bay
+    monument: Under grey skies
+    harbour-at-dusk: The harbour lights
+sports:
+  label: Sport
+  captions:
+    snowboarding: On the slopes
+    football-evening: Under the floodlights
+    field-gathering: A day on the pitch
+moments:
+  label: Moments
+  captions:
+    speaking: ICLR pre-talk, 2026
+    live-music: A stadium in red
+    conference: In the audience
+    fireworks-silhouette: Looking up
+    fireworks-over-water: Reflections in pink

@@ -1,0 +1,176 @@
+@font-face {
+  font-family: "Album Hand";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(fonts/caveat.woff2) format("woff2");
+}
+
+.album {
+  --gutter: clamp(1rem, 2.8cqi, 1.9375rem);
+  --frame: clamp(.375rem, .9cqi, .6875rem);
+  --rule: #d8ad7d;
+  color: var(--ink);
+}
+.album-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .875rem;
+  padding-bottom: 1.0625rem;
+  border-bottom: .125rem dashed var(--rule);
+}
+.album-heading h1 { margin: 0 }
+.album-picker:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3125rem;
+}
+.album-picker button {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: .375rem;
+  color: var(--ink);
+  padding: .375rem .625rem;
+  border: .125rem solid transparent;
+  border-radius: .3125rem;
+  background: transparent;
+  font: 600 1.0625rem/1.25 var(--title);
+  cursor: pointer;
+}
+.album-picker button span {
+  font: 650 .75rem/1 Inter, sans-serif;
+  color: var(--rust);
+  font-variant-numeric: tabular-nums;
+}
+.album-picker button:hover { background: #ffdfa6 }
+.album-picker button[aria-pressed="true"] {
+  background: #b9e1b6;
+  border-color: var(--ink);
+  box-shadow: inset 0 .125rem #dbf4c5, 0 .125rem var(--ink);
+}
+.album-picker button[aria-pressed="true"] span { color: var(--green) }
+
+/* The prints keep their original reading order at each breakpoint. */
+.album-set:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: stretch;
+}
+.album-set {
+  margin: 0;
+  padding: calc(var(--gutter) + .3125rem) .25rem;
+}
+.album-set:not([hidden]) ~ .album-set:not([hidden]) { border-top: .125rem dashed var(--rule) }
+.album-print {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+  padding: var(--frame) var(--frame) 0;
+  background: #fffdf6;
+  box-shadow: 0 0 0 1px #71402330, 1px .125rem 0 #bf916a, 1px .375rem .5rem #6638101f;
+  transform: rotate(-.75deg);
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+  text-decoration: none !important;
+  cursor: zoom-in;
+}
+.album-print:nth-child(even) { transform: rotate(.85deg) }
+.album-print:nth-child(3n) { transform: rotate(-.3deg) }
+.album-print:is(:hover,:focus-visible) {
+  z-index: 1;
+  transform: translateY(-.1875rem) rotate(0);
+  box-shadow: 0 0 0 1px #71402340, 1px .125rem 0 #bf916a, 1px .5625rem .6875rem #6638102a;
+}
+.album-print img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: 22cqi;
+  flex-grow: 1;
+}
+.album-print span {
+  color: #513740;
+  font: 550 clamp(1.125rem, 2.45cqi, 1.625rem)/1.12 "Album Hand", cursive;
+  text-align: center;
+  margin: .4375rem 0 .625rem;
+}
+.album-print:is(:hover,:focus-visible) span { color: var(--green) }
+
+/* A few washi strips attach the prints to the page. */
+.album-print:nth-child(4n + 1)::before {
+  content: "";
+  position: absolute;
+  width: min(40%, 6.0625rem);
+  height: clamp(.875rem, 2.15cqi, 1.375rem);
+  top: 0;
+  left: 50%;
+  transform: translate(-50%,-50%) rotate(-4deg);
+  background: repeating-linear-gradient(135deg,#ffffff38 0 .1875rem,transparent .1875rem .4375rem), #f3bb6ed9;
+  clip-path: polygon(0 0,100% 0,98% 25%,100% 50%,98% 75%,100% 100%,0 100%,2% 75%,0 50%,2% 25%);
+  pointer-events: none;
+}
+.album-print:nth-child(8n + 5)::before, .album-sports .album-print::before {
+  background-color: #8bc8a6d9;
+  transform: translate(-50%,-50%) rotate(5deg);
+}
+.album-moments .album-print::before { background-color: #e2a5a6d9 }
+
+@container (width > 41.25rem) {
+  .album-set:is(.album-travel,.album-sports) { grid-template-columns: repeat(15,minmax(0,1fr)) }
+  .album-travel :where(.album-print:nth-child(-n + 6)), .album-sports :where(.album-print) { grid-column: span 6 }
+  .album-print:is([data-frame="shrine-walk"],[data-frame="city-stairway"],[data-frame="snowboarding"]) { grid-column: span 3 }
+  .album-print[data-frame="harbour-at-dusk"] { grid-column: span 7 }
+  .album-travel .album-print:nth-child(n + 7) img { height: 17cqi }
+  .album-moments .album-print:nth-child(-n + 2) { grid-column: span 6 }
+  .album-moments .album-print img { height: 34cqi }
+  .album-moments .album-print:nth-child(n + 3) img { height: 38cqi }
+}
+@container (max-width: 41.25rem) {
+  .album-print { grid-column: span 6 }
+  .album-print img { height: 34cqi }
+  .album-print:is([data-frame="harbour-at-dusk"],[data-frame="speaking"]) { grid-column: span 12 }
+  .album-print[data-frame="harbour-at-dusk"] img { height: 43cqi }
+  .album-print[data-frame="speaking"] img { height: 51cqi }
+  .album-print[data-frame="snowboarding"] { grid-row: span 2 }
+  .album-sports .album-print img { height: 29cqi }
+  .album-moments .album-print:nth-child(n + 4) img { height: 56cqi }
+  .album-picker { width: 100%; justify-content: space-between }
+  .album-picker button { font-size: 1rem; padding: .3125rem .4375rem }
+}
+@container (max-width: 25rem) {
+  .album-picker:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr }
+  .album-picker button { justify-content: space-between; padding-inline: .75rem }
+  .album-set:not([hidden]) { display: flex; flex-direction: column; gap: 1.375rem }
+  .album .album-set .album-print img { height: auto }
+  .album-print span { font-size: 1.3125rem }
+}
+.album-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em 2.5em;
+  margin: 0;
+  padding-top: 1.3em;
+  border-top: .125rem dashed var(--rule);
+}
+.album-interests dt { font: 650 1.25rem/1.25 var(--title); color: var(--green) }
+.album-interests dd { margin: .3em 0 0; font-size: .9375rem }
+@media(prefers-reduced-motion: reduce) {
+  .album-print, .album-print:is(:hover,:focus-visible) { transition: none; transform: none }
+}
+@container workspace (max-height:49rem) {
+  @container (width > 41.25rem) {
+    .album { --gutter: 2.4cqi }
+    .album-travel .album-print:nth-child(-n+6) img { height: 20.8cqi }
+  }
+}
+@media(min-width:1536px){
+ @container workspace (max-height:44rem){
+  .album-travel .album-print:nth-child(-n+6) img { height: min(20cqi,12rem) }
+ }
+}

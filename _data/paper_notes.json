@@ -1,0 +1,33 @@
+{
+  "geosrm": {
+    "question": "How much of the feedback from past rounds does a reward model need to remember?",
+    "summary": "GeoSRM summarizes past preferences and uses each new round of feedback in full, reducing the cost of updating a reward model.",
+    "explanation": "When people compare responses, their choices reveal which differences matter to them. We use a matrix sketch to preserve the dominant directions in those past comparisons. We incorporate feedback from the current round exactly. This reduces the memory and computation needed to update the reward model during online reinforcement learning from human feedback."
+  },
+  "certified-streaming-updates": {
+    "news_title": "Streaming updates",
+    "question": "How close can we get to full retraining when data arrives faster than a model can process it?",
+    "summary": "S3 samples incoming data and bounds how far the updated model can deviate from one retrained on the full dataset.",
+    "explanation": "We select a sample of observations as they arrive, keeping the workload within the system’s processing capacity. We then use Newton steps to update the model. Our guarantee quantifies how closely these updates approximate the result of retraining on all the data."
+  },
+  "dyadic-bandits": {
+    "question": "Can a learner keep improving its decisions using compact summaries of past observations?",
+    "summary": "With a separate summary for each block of observations, a learner’s average reward shortfall approaches zero over time.",
+    "explanation": "We divide observations in a linear bandit problem into blocks that grow geometrically. We sketch each block separately and control its approximation error. We prove sublinear regret, meaning that the average reward lost per decision approaches zero as the number of decisions grows."
+  },
+  "aerosketch": {
+    "question": "Can one method efficiently summarize past, recent and distributed data?",
+    "summary": "AeroSketch lets us revisit earlier states of a data stream, focus on recent observations or summarize data spread across machines.",
+    "explanation": "We combine randomized matrix sketches with snapshots of the stream. These snapshots let us look back at an earlier point or work with a moving window of recent observations. Our framework also handles distributed streams and achieves near-optimal running time across these settings."
+  },
+  "forks": {
+    "question": "How can a recommender learn from new interactions without repeatedly rebuilding its features?",
+    "summary": "FORKS updates features as data arrives, keeping the time per update proportional to the learning budget.",
+    "explanation": "We maintain a compact approximation of the kernel and update its matrix decomposition as observations arrive. This gives us the features needed for second-order online learning. We prove a logarithmic regret bound while reducing the time per update from at least quadratic to linear in the budget. We also test FORKS on real recommendation streams."
+  },
+  "dsfd": {
+    "question": "How much memory do we need to summarize only the latest observations?",
+    "summary": "DS-FD tracks recent observations with a memory cost that matches the theoretical limit up to a constant factor.",
+    "explanation": "We use snapshots to maintain a matrix sketch as new rows enter the window and old rows leave. For a fixed number of recent normalized rows, we prove that O(d/ε) space is optimal, where d is the number of columns and ε is the allowed covariance error. We also establish matching upper and lower bounds for time-based windows and unnormalized rows."
+  }
+}

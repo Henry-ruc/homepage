@@ -1,0 +1,11 @@
+<p class="byline">
+  {%- for name in include.paper.authors -%}
+    {% if name == site.name %}<strong>{{ name | escape }}</strong>{% else %}{{ name | escape }}{% endif %}
+    {%- if include.detail and include.paper.author_affiliations -%}
+      <sup>{{ include.paper.author_affiliations[forloop.index0] }}</sup>
+    {%- endif -%}
+    {% if include.paper.co_first_authors contains forloop.index %}<sup>*</sup>{% endif %}
+    {%- unless forloop.last %}, {% endunless %}
+  {%- endfor -%}
+  {% if include.paper.co_first_authors %} <span class="equal">* Equal contribution</span>{% endif %}
+</p>

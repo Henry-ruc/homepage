@@ -1,0 +1,17 @@
+{% if include.paper.image %}
+<figure class="paper-figure">
+  <a href="{{ include.paper.image | relative_url }}" data-zoom data-caption="{{ include.paper.short_title | escape }} · {{ include.paper.image_alt | escape }}" aria-label="Enlarge {{ include.paper.short_title | escape }} illustration">
+    <img src="{{ include.paper.image | relative_url }}" alt="{{ include.paper.image_alt | escape }}" width="{{ include.paper.image_width }}" height="{{ include.paper.image_height }}" loading="{% if include.detail %}eager{% else %}lazy{% endif %}">
+    <svg aria-hidden="true"><use href="#zoom"/></svg>
+  </a>
+  {% if include.detail %}
+    <figcaption>
+      <strong>{{ include.paper.image_label | default: 'Paper framework' | escape }}</strong>
+      {{ include.paper.image_alt | escape }}
+      {% if include.paper.image_source %}
+        <a href="{{ include.paper.image_source | escape }}" target="_blank" rel="noopener">{% if include.paper.image_label == 'Concept illustration' %}Related paper{% else %}Figure source{% endif %} ↗</a>
+      {% endif %}
+    </figcaption>
+  {% endif %}
+</figure>
+{% endif %}

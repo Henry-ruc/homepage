@@ -1,0 +1,17 @@
+{% for key in include.topic.papers %}
+  {% unless key == include.current %}
+    {% for candidate in site.publications %}
+      {% assign candidate_key = candidate.slug | downcase %}
+      {% if candidate_key == key %}
+        {% assign candidate_name = candidate.short_title | default: candidate.title | escape %}
+        {% if include.current %}
+          <a class="switch-link" href="{{ candidate.url | relative_url }}">Related · {{ candidate_name }} →</a>
+        {% else %}
+          {% assign candidate_year = candidate.date | date: '%Y' %}
+          <a href="{{ candidate.url | relative_url }}"><b>{{ candidate_name }}</b> · {{ candidate.venue | escape }} {{ candidate.venue_year | default: candidate_year }} →</a>
+        {% endif %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endunless %}
+{% endfor %}

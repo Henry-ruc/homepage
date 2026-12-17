@@ -1,0 +1,138 @@
+/* Keep the illustrated room and particle projection on one coordinate system. */
+body{background:#261b29;isolation:isolate}
+.scene{position:absolute;inset:var(--bar) 0 0;overflow:hidden}
+.room{
+  position:absolute;aspect-ratio:1672/941;
+  width:max(100%,calc((100dvh - var(--bar)) * 1.777));
+  top:32%;left:67%;transform:translate(-67%,-32%);
+  background:url(twilight.webp) center / 100% 100% no-repeat;
+  isolation:isolate
+}
+.room:before,.room:after{content:"";position:absolute;inset:0;pointer-events:none}
+.room:before{
+  background:radial-gradient(ellipse 19% 29% at 74.3% 31%,#08162cd9 4%,#101a349c 60%,transparent 100%),
+             radial-gradient(ellipse 12% 16% at 71.4% 52%,#331c3b7a 0%,transparent 99%)
+}
+.room:after{
+  background:radial-gradient(ellipse 10% 6% at 70.1% 66%,#ffd381cc,#ff892d4a 58%,transparent 100%);
+  mix-blend-mode:screen;animation:glint 4s ease-in-out infinite alternate
+}
+@keyframes glint{from{opacity:.46}to{opacity:1}}
+#cloud{
+  position:absolute;left:51%;top:0;width:46%;height:74%;
+  touch-action:none;cursor:grab;mix-blend-mode:screen;
+}
+#cloud:active{cursor:grabbing}
+#cloud:focus-visible{outline:.125rem dashed #fae6ac;outline-offset:-.5625rem;border-radius:1.5rem}
+.clock{margin-left:0}
+.is-still .dust i,.is-still .room:after,.is-still .caret{animation-play-state:paused}
+.dust i{width:.125rem;height:.125rem}
+@media(min-aspect-ratio:21/10){
+ .room{height:calc((100dvh - var(--bar)) * 1.23);width:100%;top:31%;transform:translate(-67%,-31%)}
+}
+@media(min-width:776px) and (max-width:1050px){
+ header{gap:16px}.quick{gap:16px;padding-left:16px}
+ .window:not(.big){width:clamp(395px,44vw,455px);margin-left:1.5%}
+ h1{font-size:clamp(66px,7.4vw,76px)}
+ .actions>*{padding:10px 12px;font-size:17px}
+}
+@media(max-width:775px),(max-aspect-ratio:9/10),(max-width:900px) and (max-aspect-ratio:11/10){
+ .scene{background:linear-gradient(#20203200 40%,#271a2475),url(twilight.webp) center bottom / cover}
+ .scene:before{content:"";position:absolute;inset:0;background:#281a28ad;backdrop-filter:blur(10px)}
+ .room{left:50%;top:0;transform:translateX(-72%);width:auto;height:var(--illustration-height,55dvh);min-width:100%;mask-image:linear-gradient(black 76%,transparent 100%)}
+ .window:not(.big){margin:auto auto 1vh;width:min(96%,485px)}
+ .titlebar{cursor:default}
+ .quick{display:none}
+ .clock{margin-left:10px}
+
+}
+@media(max-width:520px){
+
+ .clock{margin-left:5px}
+ .window:not(.big){margin-bottom:1vh}
+}
+@media(max-width:360px){.clock{margin-left:3px}}
+@media(max-height:710px) and (max-width:775px){
+ :root{--gap:16px;--dock:86px}
+ .contents{font-size:14px}
+ #home h1{font-size:min(14.4vw,57px);margin-block:4px 9px}
+ .greeting{font-size:18px}
+ .actions{margin-top:14px}
+ .actions>*{padding:7px 8px}
+ .titlebar{padding-block:5px}
+ nav{bottom:10px}
+}
+@media(max-height:520px) and (min-aspect-ratio:11/10){
+ .room{top:32%;left:67%;width:max(100%,177dvh);height:auto;transform:translate(-67%,-32%);mask-image:none}
+ .window:not(.big){width:47%;margin:auto 0}
+ h1,#home h1{font-size:8vw}
+ .actions>*{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.room:after{animation:none}}
+@media (min-width:776px) and (max-width:860px) {
+  header{gap:14px}
+  .quick a{white-space:nowrap}
+}
+@media (max-width:775px),(max-aspect-ratio:9/10),(max-width:900px) and (max-aspect-ratio:11/10) {
+  .room{left:max(50%,calc(100% - var(--illustration-height,55dvh) * .496))}
+}
+@media (max-height:710px) and (max-width:775px) {
+  :root{--dock:calc(94px + env(safe-area-inset-bottom))}
+  .window:not(.big){margin-bottom:0}
+}
+@media (max-height:580px) and (max-width:500px) {
+  :root{--dock:64px;--gap:14px}
+  .contents{font-size:13.25px;line-height:1.4}
+  .titlebar{font-size:15px}
+  #home h1{margin-block:2px 6px}
+  #home p+p{margin-top:6px}
+  .actions{margin-top:12px}
+  .actions>*{padding:6px}
+}
+@media(max-height:520px) and (min-aspect-ratio:11/10){
+ .room{left:67%}
+ :root{--dock:76px}
+ .window:not(.big){margin:auto 0}
+ #home h1{font-size:min(7.3vw,54px)}
+ #home p{font-size:13.5px;line-height:1.35}
+ .titlebar{padding-block:4px}
+ .greeting{font-size:18px}
+ .contents{padding:14px}
+ .actions{margin-top:13px;gap:8px}
+ .actions>*{padding:6px 9px;gap:5px}
+ .actions svg{width:18px;height:18px}
+}
+/* Reveal the whole skyline when the user dismisses the profile on a phone. */
+@media(max-width:775px) and (orientation:portrait){
+  body:has(#panel[hidden]) .room{height:calc(100dvh - var(--bar));left:50%;mask-image:none}
+}
+@media(max-height:520px) and (orientation:landscape){
+  #home .actions{margin-top:9px;margin-bottom:3px}
+}
+/* The only animation control is play / pause. */
+#motion{
+  margin-left:auto;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  font:600 1rem/1 var(--title);height:1.875rem;min-width:2.125rem;
+  border:.125rem solid var(--ink);border-radius:.3125rem;
+  box-shadow:0 .125rem var(--ink),inset 0 .125rem #ffeaa9;background:#ffd18b;padding:0 .5625rem
+}
+#motion:hover{filter:brightness(1.08)}
+#motion:active{transform:translateY(.125rem);box-shadow:inset 0 .125rem #ffc478}
+#motion svg{width:.8125rem;height:.8125rem}
+#motion[data-playing=false]{background:#b8e4b1;box-shadow:0 .125rem var(--ink),inset 0 .125rem #dbf4c5}
+@media(max-width:1020px){.system{gap:14px}.quick{font-size:16px;white-space:nowrap}}
+@media(max-width:920px){.quick{display:none}}
+@media(max-width:620px){
+ .system{gap:5px}
+ #motion{padding-inline:8px;height:28px}
+ #motion span{display:none}
+}
+@media(max-width:380px){
+ .system{padding-inline:7px}
+ .clock{font-size:13px;gap:4px;margin-left:0}
+ .clock svg{display:none}
+ .brand{font-size:23px}
+}
+@media(min-width:960px) and (min-height:1600px) and (max-aspect-ratio:9/10){
+ .desktop .window:not(.big){width:min(84%,40rem)}
+}

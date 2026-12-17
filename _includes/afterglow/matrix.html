@@ -1,0 +1,13 @@
+{% assign palette = '#ed9859,#e2bc86,#af5c47,#45826b,#a1c799,#683d58' | split: ',' %}
+{% assign offset = include.rows | times: 4 %}
+{% assign last_row = include.rows | minus: 1 %}
+<g transform="translate({{ include.x }} {{ 48 | minus: offset }})">
+  {% for i in (0..last_row) %}
+    {% assign row_tint = i | plus: 9 | times: i %}
+    {% for j in (0..8) %}
+      {% assign cross_tint = i | times: j | times: 3 %}
+      {% assign tint = j | times: 2 | plus: 5 | times: j | plus: row_tint | plus: cross_tint | modulo: 6 %}
+      <rect x="{{ j | times: 8 }}" y="{{ i | times: 8 }}" width="6" height="6" fill="{{ palette[tint] }}"/>
+    {% endfor %}
+  {% endfor %}
+</g>

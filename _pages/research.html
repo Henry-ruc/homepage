@@ -1,0 +1,41 @@
+---
+layout: profile
+title: Sketch4ML
+section: research
+window_title: Research
+style: research
+permalink: /research/
+author_profile: false
+---
+<article class="research">
+  <div class="library-heading">
+    <h1>Sketch4ML</h1>
+    <a class="switch-link" href="{{ '/publications/' | relative_url }}"><svg aria-hidden="true"><use href="#folder"/></svg>Publications →</a>
+  </div>
+  <div class="research-intro">
+    <div>
+      <h2>How much of a data stream do we need to keep?</h2>
+      <p>I design <strong>matrix sketches</strong>, compact summaries that let learning algorithms work with less memory and computation. I study what each summary needs to preserve and how small it can be.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 238 96" role="img" aria-label="Conceptual illustration of a matrix with many rows and a smaller sketch with the same number of columns.">
+        {% include afterglow/matrix.html x=9 rows=10 %}
+        {% include afterglow/matrix.html x=156 rows=3 %}
+        <path d="M96 46h38v-5h-5v-5h6v5h6v5h5v5h-5v5h-6v5h-6v-5h5v-5H96Z" fill="#754273"/>
+      </svg>
+      <figcaption>Matrix → Sketch</figcaption>
+    </figure>
+  </div>
+  {% for topic in site.data.research_topics %}
+    <section id="{{ topic.id }}" class="area">
+      <h2><span>0{{ forloop.index }}</span> {{ topic.label | escape }}</h2>
+      <div>
+        <p>{{ topic.description | escape }}</p>
+        <div class="related">
+          {% include afterglow/topic-links.html topic=topic %}
+        </div>
+      </div>
+    </section>
+  {% endfor %}
+  <p class="outro">I’m also interested in machine unlearning and the complexity of streaming algorithms. <a href="{{ '/contact/' | relative_url }}">Get in touch →</a></p>
+</article>

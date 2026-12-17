@@ -1,41 +1,59 @@
 ---
 layout: profile
-title: "Beyond Research"
-section: beyond
+title: Beyond research
+section: photos
+style: photos
+script: photos
+window_title: Photos
 permalink: /beyond/
-gallery: true
 ---
-<section class="content-card beyond-intro" aria-labelledby="beyond-heading">
-  <h2 class="section-heading" id="beyond-heading">Beyond Research</h2>
-  <p class="intro">Away from research, I enjoy sports, books, movies, and travel.</p>
-  <p class="beyond-lead">A few moments along the way.</p>
-  <nav class="gallery-nav" aria-label="Photo collections">
-    {% for group in site.data.beyond.groups %}<a href="#{{ group.id }}">{{ group.title }} <span aria-hidden="true">↘</span></a>{% endfor %}
-  </nav>
-</section>
-
-{% for group in site.data.beyond.groups %}
-<section class="content-card gallery-section" id="{{ group.id }}" aria-labelledby="{{ group.id }}-heading">
-  <div class="gallery-heading"><div><h2 id="{{ group.id }}-heading">{{ group.title }}</h2><p>{{ group.subtitle }}</p></div><span class="gallery-index" aria-hidden="true">0{{ forloop.index }}</span></div>
-  <div class="photo-gallery gallery--{{ group.id }}">
-    {% for photo in group.photos %}
-    <a class="photo-tile{% if photo.shape != '' %} photo-tile--{{ photo.shape }}{% endif %}" href="{{ photo.large | relative_url }}" data-gallery-photo data-caption="{{ photo.alt | escape }}" aria-label="View photo: {{ photo.alt | escape }}" target="_blank" rel="noopener">
-      <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | escape }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
-      <span class="photo-expand" aria-hidden="true">↗</span>
-    </a>
-    {% endfor %}
-  </div>
-</section>
+{% assign groups = site.data.beyond.groups %}
+{% assign total = 0 %}
+{% for group in groups %}
+  {% assign total = total | plus: group.photos.size %}
 {% endfor %}
 
-<section class="content-card beyond-interests" aria-labelledby="interests-heading">
-  <h2 class="section-heading" id="interests-heading">Other interests</h2>
-  <div class="interest-list">{% for interest in site.data.cv.interests %}{% if interest.keywords.size > 0 %}<div><h3>{{ interest.name }}</h3><p>{{ interest.keywords | join: ' · ' }}</p></div>{% endif %}{% endfor %}</div>
-</section>
+<div class="album">
+  <div class="album-heading">
+    <h1>Photo album</h1>
+    <div class="album-picker" role="group" aria-label="Filter photographs" hidden>
+      <button type="button" data-collection="all" aria-pressed="true">All <span>{{ total }}</span></button>
+      {% for group in groups %}
+      <button type="button" data-collection="{{ group.id | escape }}" aria-pressed="false">{{ site.data.album[group.id].label | default: group.title | escape }} <span>{{ group.photos.size }}</span></button>
+      {% endfor %}
+    </div>
+  </div>
 
-<dialog class="photo-viewer" aria-label="Photo viewer">
-  <div class="viewer-toolbar"><span class="viewer-counter" aria-live="polite"></span><button class="viewer-close" type="button" aria-label="Close photo viewer">×</button></div>
-  <button class="viewer-prev viewer-arrow" type="button" aria-label="Previous photo">‹</button>
-  <figure class="viewer-figure"><img class="viewer-image" alt=""><figcaption class="viewer-caption"></figcaption></figure>
-  <button class="viewer-next viewer-arrow" type="button" aria-label="Next photo">›</button>
-</dialog>
+  {% for group in groups %}
+  <section class="album-set album-{{ group.id | escape }}" aria-label="{{ group.title | escape }}" id="{{ group.id | escape }}">
+    {% assign captions = site.data.album[group.id].captions %}
+    {% assign order = '' | split: ',' %}
+    {% for entry in captions %}
+      {% assign order = order | push: entry[0] %}
+    {% endfor %}
+    {% assign photo_ids = group.photos | map: 'id' %}
+    {% assign order = order | concat: photo_ids | uniq %}
+    {% for id in order %}
+      {% assign photo = group.photos | where: 'id', id | first %}
+      {% unless photo %}{% continue %}{% endunless %}
+      <a class="album-print" data-frame="{{ photo.id | escape }}" data-zoom data-caption="{{ photo.alt | escape }}"
+         href="{{ photo.large | relative_url }}">
+        <img alt="{{ photo.alt | escape }}" width="{{ photo.width }}" height="{{ photo.height }}"
+             src="{{ photo.src | relative_url }}" loading="lazy" decoding="async">
+        <span>{{ captions[id] | default: photo.alt | escape }}</span>
+      </a>
+    {% endfor %}
+  </section>
+  {% endfor %}
+
+  <dl class="album-interests">
+    {% for interest in site.data.cv.interests %}
+    {% if interest.keywords.size > 0 %}
+    <div>
+      <dt>{{ interest.name | escape }}</dt>
+      <dd>{{ interest.keywords | join: ' · ' | escape }}</dd>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </dl>
+</div>

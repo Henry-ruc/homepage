@@ -1,9 +1,25 @@
 main:
-  - title: "Home"
+  - title: Home
+    section: home
+    icon: computer
     url: /
-  - title: "Publications"
+  - title: Papers
+    section: papers
+    icon: folder
     url: /publications/
-  - title: "Experience"
+  - title: Journey
+    section: journey
+    icon: book
     url: /experience/
-  - title: "Beyond"
+  - title: Events
+    section: events
+    icon: cup
+    url: /events/
+  - title: Photos
+    section: photos
+    icon: camera
     url: /beyond/
+  - title: Contact
+    section: contact
+    icon: letter
+    url: /contact/

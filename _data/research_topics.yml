@@ -1,0 +1,22 @@
+# Each paper key is its lowercase filename without the date prefix or extension.
+- id: feedback
+  label: Feedback & decisions
+  papers: [geosrm, dyadic-bandits]
+  description: >-
+    In online reinforcement learning, each decision brings new feedback.
+    I study how to retain the comparisons that matter for a reward model, and how
+    to control the regret that can arise when a bandit algorithm uses a sketch.
+- id: learning
+  label: Online learning
+  papers: [certified-streaming-updates, forks]
+  description: >-
+    When examples arrive faster than a model can process them, which observations
+    should trigger an update? I work on selecting data for model updates and
+    maintaining kernel approximations as new interactions arrive.
+- id: streams
+  label: Matrix streams
+  papers: [aerosketch, dsfd]
+  description: >-
+    A stream can be spread across machines or restricted to a moving window of
+    recent observations. I study the time and memory required to summarize
+    these matrices, including lower bounds on the space any algorithm needs.

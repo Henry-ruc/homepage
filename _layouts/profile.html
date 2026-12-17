@@ -1,73 +1,109 @@
+{% assign assets = '/assets/afterglow/' | relative_url -%}
+{% assign section = page.section | default: layout.section -%}
+{% assign active = section -%}
+{% assign stylesheet = page.style | default: layout.style -%}
+{% assign filename = page.window_title | default: page.title -%}
+{% assign current = 'page' -%}
+{% if section == 'home' -%}
+  {% assign home = true -%}
+{% elsif page.collection == 'publications' -%}
+  {% assign paper = true -%}
+  {% assign active = 'papers' -%}
+  {% assign current = 'location' -%}
+  {% assign filename = page.short_title | default: page.title -%}
+{% elsif section == 'research' -%}
+  {% assign active = 'papers' -%}
+  {% assign current = 'location' -%}
+{% endif -%}
+{% assign tab = site.data.navigation.main | where: 'section', active | first -%}
+{% assign symbol = tab.icon -%}
+{% if home -%}{% assign symbol = 'heart' -%}{% elsif section == 'research' -%}{% assign symbol = 'scope' -%}{% endif -%}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.section != 'home' %}{{ page.title | escape }} · {% endif %}{{ site.name | escape }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3d5">
+  <title>{% unless home %}{{ page.title | escape }} · {% endunless %}{{ site.name | escape }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ site.name | escape }} · {{ page.title | escape }}">
-  <meta property="og:description" content="{{ site.description | escape }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/images/Main_page.JPG' | absolute_url }}">
-  <meta name="theme-color" content="#f5f6f8">
-  <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  <meta property="og:image" content="{{ '/assets/afterglow/portrait.jpg' | absolute_url }}">
+  <link rel="icon" href="{{ assets }}icon.svg">
+  <link rel="stylesheet" href="{{ assets }}shell.css">
+  {% if home %}<link rel="stylesheet" href="{{ assets }}evening.css">{% endif %}
+  {% if stylesheet %}<link rel="stylesheet" href="{{ assets }}{{ stylesheet }}.css">{% endif %}
+  <script src="{{ assets }}ui.js" defer></script>
+  {% if home %}<script src="{{ assets }}particles.js" defer></script>{% endif %}
+  {% if page.script %}<script src="{{ assets }}{{ page.script }}.js" defer></script>{% endif %}
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="site-shell">
-    <aside class="profile-card" aria-label="Profile">
-      <a class="portrait-link" href="{{ '/' | relative_url }}" aria-label="Dongxie Wen's homepage">
-        <img class="portrait" src="{{ '/images/Main_page.JPG' | relative_url }}" alt="Dongxie Wen by a lakeside" width="5106" height="3421" fetchpriority="high">
-      </a>
-      <div class="profile-identity">
-        <h1>{{ site.name }}</h1>
-        <p class="profile-role">Ph.D. Student</p>
-        <p class="profile-institution">Gaoling School of Artificial Intelligence<br>Renmin University of China</p>
-        <p class="visiting-status"><span aria-hidden="true"></span>Currently visiting Oxford</p>
-      </div>
-      <ul class="profile-links">
-        <li><a href="mailto:{{ site.author.email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>{{ site.author.email }}</a></li>
-        <li><a href="{{ site.author.googlescholar }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6M22 9v7"/></svg>Google Scholar<span class="external-arrow" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/{{ site.author.github }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg>GitHub<span class="external-arrow" aria-hidden="true">↗</span></a></li>
-      </ul>
-      <p class="profile-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>Oxford, United Kingdom</p>
-    </aside>
-
-    <div class="main-column">
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a href="{{ '/' | relative_url }}"{% if page.section == 'home' %} aria-current="page"{% endif %}>Home</a>
-        <a href="{{ '/publications/' | relative_url }}"{% if page.section == 'publications' %} aria-current="page"{% endif %}>Publications</a>
-        <a href="{{ '/experience/' | relative_url }}"{% if page.section == 'experience' %} aria-current="page"{% endif %}>Experience</a>
-        <a href="{{ '/beyond/' | relative_url }}"{% if page.section == 'beyond' %} aria-current="page"{% endif %}>Beyond</a>
-      </nav>
-      <main id="main-content" tabindex="-1">{{ content }}</main>
-      <footer class="site-footer"><span>© {{ site.time | date: '%Y' }} {{ site.name }}</span><a href="mailto:{{ site.author.email }}">Get in touch ↗</a></footer>
-    </div>
-
-    <aside class="news-card" aria-labelledby="news-heading">
-      <h2 id="news-heading">News</h2>
-      <ul class="news-list">
-        <li><span class="news-date">Currently <span class="new-label">Now</span></span><p>Visiting the <a href="https://www.ox.ac.uk/">University of Oxford</a> with <a href="https://www.cs.ox.ac.uk/people/graham.cormode/">Graham Cormode</a>.</p></li>
-        {% assign paper_news = site.publications | where: 'featured_news', true | sort: 'date' | reverse %}
-        {% for paper in paper_news %}
-        {% if paper.publication_status == 'Accepted' %}
-        <li class="news-recognition"><span class="news-date">{{ paper.date | date: '%b %Y' }} <span class="new-label">New</span></span><p>Our paper on <a href="{{ paper.paperurl }}">{{ paper.short_title | default: paper.title }}</a> was accepted at {{ paper.venue }} {{ paper.venue_year }}.</p></li>
-        {% endif %}
-        {% endfor %}
-        <li class="news-recognition"><span class="news-date">2026 <span class="new-label">New</span></span><p>Recognized as a <a href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer">Top Reviewer</a> for the NeurIPS 2026 Main Track.</p></li>
-        {% for paper in paper_news %}
-        {% unless paper.publication_status == 'Accepted' %}
-        {% assign news_month = paper.date | date: '%b %Y' %}
-        <li><span class="news-date">{{ paper.issue_month | default: news_month }}</span><p><a href="{{ paper.paperurl }}">{{ paper.short_title | default: paper.title }}</a> in {{ paper.venue }}.</p></li>
-        {% endunless %}
-        {% endfor %}
-        <li><span class="news-date">2026</span><p>New work at <a href="https://openreview.net/forum?id=FKEHiHU4bN">ICLR</a> and <a href="https://arxiv.org/abs/2601.02019">SIGMOD</a>.</p></li>
-        <li><span class="news-date">2024</span><p>Our sliding-window matrix sketching paper received a <span class="news-award">VLDB Best Paper Candidate Award</span>.</p></li>
-      </ul>
-    </aside>
+<body class="{% if home %}desktop{% else %}reading{% endif %}" data-area="{{ active }}">
+{% include afterglow/icons.html %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="system">
+  <a href="{{ '/' | relative_url }}" class="brand" aria-label="{{ site.name | escape }}’s homepage"><svg aria-hidden="true"><use href="#computer"/></svg>WenOS</a>
+  <div class="quick">
+    <a href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener">Google Scholar</a>
+    <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:{{ site.author.email }}">Email</a>
   </div>
-  {% if page.gallery %}<script src="{{ '/assets/js/beyond-gallery.js' | relative_url }}" defer></script>{% endif %}
+  {% if home %}
+  <button type="button" id="motion" aria-label="Pause particles" title="Pause particles" hidden>
+    <svg aria-hidden="true"><use href="#pause"/></svg><span>Particles</span>
+  </button>
+  {% endif %}
+  <div class="clock"><svg aria-hidden="true"><use href="#sun"/></svg>Oxford, UK <time></time></div>
+</header>
+{% if home %}
+<div class="scene">
+  <div class="room">
+    <canvas id="cloud" tabindex="0" title="Matrix Loom · Twelve rows are mixed into three, keeping the same columns. Drag to explore." aria-label="Matrix Loom. A twelve-row matrix compressed to three rows. Drag or use arrow keys to move, Home to reset, Space to pause or play."></canvas>
+  </div>
+</div>
+<div class="dust" aria-hidden="true"></div>
+{% endif %}
+<main>
+  <div class="window" id="panel">
+    <div class="titlebar">
+      <svg aria-hidden="true"><use href="#{{ symbol }}"/></svg>
+      <div id="title">
+        {% unless home %}<a href="{{ '/' | relative_url }}">Home</a><span>/</span>{% endunless %}
+        {% if paper %}<a href="{{ '/publications/' | relative_url }}">Papers</a><span>/</span>{% endif %}
+        <b>{{ filename | escape }}</b>
+      </div>
+      <button class="max" aria-label="Maximise window" title="Maximise window" aria-pressed="false"><svg viewBox="0 0 14 14"><path fill-rule="evenodd" d="M1 1h12v12H1zm2 4v6h8V5z"/></svg></button>
+      {% if home %}
+        <button class="close" aria-label="Close window" title="Close window">
+      {% elsif paper %}
+        <a class="close" aria-label="Back to publications" title="Back to publications" href="{{ '/publications/' | relative_url }}">
+      {% else %}
+        <a class="close" aria-label="Back to home" title="Back to home" href="{{ '/' | relative_url }}">
+      {% endif %}
+        <svg viewBox="0 0 14 14"><path d="M1 1h3v2h2v2h2V3h2V1h3v3h-2v2H9v2h2v2h2v3h-3v-2H8V9H6v2H4v2H1v-3h2V8h2V6H3V4H1Z"/></svg>
+      {% if home %}</button>{% else %}</a>{% endif %}
+    </div>
+    <div class="contents" tabindex="0" id="main" aria-label="{{ page.title | escape }}">
+      {{ content }}
+    </div>
+  </div>
+</main>
+<nav class="dock" aria-label="Main navigation">
+  {% for item in site.data.navigation.main %}
+    <a href="{{ item.url | relative_url }}"{% if item.section == active %} aria-current="{{ current }}"{% endif %}><svg aria-hidden="true"><use href="#{{ item.icon }}"/></svg>{{ item.title | escape }}</a>
+  {% endfor %}
+</nav>
+<dialog id="viewer" aria-label="Image viewer">
+  <div class="viewer-tools">
+    <span class="count"></span>
+    <button type="button" class="previous" aria-label="Previous image">←</button>
+    <button type="button" class="next" aria-label="Next image">→</button>
+    <a href="#" class="original" target="_blank" rel="noopener" aria-label="Open original image" title="Open original image">↗</a>
+    <button type="button" class="dismiss" aria-label="Close image viewer">×</button>
+  </div>
+  <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+</dialog>
 </body>
 </html>

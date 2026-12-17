@@ -1,0 +1,6 @@
+{% assign year = include.paper.date | date: '%Y' %}
+<div class="meta">
+  <span class="venue">{{ include.paper.venue | escape }} {{ include.paper.venue_year | default: year }}</span>
+  {% if include.paper.publication_status %}<span class="accepted">{{ include.paper.publication_status | escape }}</span>{% endif %}
+  {% if include.paper.award %}<a class="award" href="{{ '/events/' | relative_url }}#{{ include.paper.venue | slugify }}"><svg aria-hidden="true"><use href="#cup"/></svg>{{ include.paper.award | escape }}</a>{% endif %}
+</div>

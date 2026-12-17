@@ -1,0 +1,35 @@
+---
+layout: profile
+section: papers
+style: research
+---
+{% assign paper_key = page.slug | downcase %}
+{% assign note = site.data.paper_notes[paper_key] %}
+<article class="paper-page">
+  {% include afterglow/paper-meta.html paper=page %}
+  <h1>{{ page.title | escape }}</h1>
+  {% include afterglow/paper-authors.html paper=page detail=true %}
+  {% if page.affiliations %}
+    <p class="affiliations">{% for affiliation in page.affiliations %}<span><sup>{{ forloop.index }}</sup> {{ affiliation | escape }}</span>{% endfor %}</p>
+  {% endif %}
+  {% if page.journal %}
+    <p class="issue">{{ page.journal | escape }}{% if page.volume %} · {{ page.volume }}{% if page.issue %}({{ page.issue }}){% endif %}{% endif %}{% if page.pages %}, pp. {{ page.pages }}{% endif %}{% if page.issue_month %} · {{ page.issue_month | escape }}{% endif %}{% if page.doi %} · <a href="https://doi.org/{{ page.doi | escape }}" rel="noopener" target="_blank">DOI {{ page.doi | escape }} ↗</a>{% endif %}</p>
+  {% endif %}
+  {% include afterglow/paper-links.html paper=page %}
+  <div class="paper-note">
+    <h2>{{ note.question | default: 'Overview' | escape }}</h2>
+    <p>{{ note.explanation | default: page.excerpt | strip_html | escape }}</p>
+  </div>
+  {% include afterglow/paper-figure.html paper=page detail=true %}
+  {% if paper_key == 'dyadic-bandits' and page.talkurl %}
+    <a class="talk-note" href="{{ '/events/' | relative_url }}#talk"><img src="{{ '/images/beyond/speaking.webp' | relative_url }}" alt="Dongxie Wen speaking"><span>ICLR 2026 Pre-talk · BAAI Community<br><b>About the talk →</b></span></a>
+  {% endif %}
+  <div class="also">
+    <a class="switch-link" href="{{ '/publications/' | relative_url }}#{{ paper_key | escape }}">← All papers</a>
+    {% for topic in site.data.research_topics %}
+      {% if topic.papers contains paper_key %}
+        {% include afterglow/topic-links.html topic=topic current=paper_key %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</article>

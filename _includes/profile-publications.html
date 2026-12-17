@@ -1,23 +1,40 @@
-{% assign papers = site.publications | sort: 'date' | reverse %}
-<div class="publication-list">
-  {% for paper in papers %}
-  <article class="publication">
-    {% if paper.image %}
-    <figure class="paper-figure">
-      <a class="paper-thumbnail" href="{{ paper.image | relative_url }}" target="_blank" rel="noopener" aria-label="View full-size illustration for {{ paper.title | escape }}">
-        <img src="{{ paper.image | relative_url }}" alt="{{ paper.image_alt | escape }}" width="{{ paper.image_width }}" height="{{ paper.image_height }}" loading="lazy" decoding="async">
-        <span class="figure-expand" aria-hidden="true">↗</span>
-      </a>
-    </figure>
-    {% endif %}
-    <div class="paper-content">
-      <h3><a href="{{ paper.paperurl }}">{{ paper.title }}</a></h3>
-      {% if paper.award %}<div class="paper-award"><a class="award-badge" href="{{ paper.awardurl }}">{% include award-icon.svg %}<span>{{ paper.award }}</span></a></div>{% endif %}
-      <p class="paper-authors">{% for author in paper.authors %}{% if author contains site.name %}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif %}{% if paper.co_first_authors contains forloop.index %}*{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
-      {% assign paper_year = paper.date | date: '%Y' %}
-      <div class="paper-meta"><span class="venue-badge">{{ paper.venue }} {{ paper.venue_year | default: paper_year }}</span>{% if paper.publication_status %}<span class="publication-status">{{ paper.publication_status }}</span>{% endif %}{% if forloop.first and paper.featured_news %}<span class="paper-new">Latest</span>{% endif %}</div>
-      <div class="paper-links"><a href="{{ paper.paperurl }}">[ Paper ]</a>{% if paper.preprinturl %}<a href="{{ paper.preprinturl }}">[ arXiv ]</a>{% endif %}{% if paper.codeurl %}<a href="{{ paper.codeurl }}">[ Code ]</a>{% endif %}{% if paper.blogurl %}<a href="{{ paper.blogurl }}">[ Blog ]</a>{% endif %}{% if paper.talkurl %}<a href="{{ paper.talkurl }}">[ Talk ]</a>{% endif %}</div>
+{% comment %}Dated filenames give a stable tiebreaker when only the year is known.{% endcomment %}
+{% assign papers = site.publications | sort: 'path' | reverse %}
+{% assign conferences = papers | where: 'category', 'conferences' %}
+{% assign journals = papers | where: 'category', 'manuscripts' %}
+<div class="library">
+  <div class="library-heading">
+    <h1>Publications</h1>
+    <a class="switch-link" href="{{ '/research/' | relative_url }}"><svg aria-hidden="true"><use href="#scope"/></svg>Research topics →</a>
+  </div>
+  <div class="finder" hidden>
+    <div class="types" role="group" aria-label="Publication type">
+      <button type="button" data-type="all" aria-pressed="true">All <small>{{ papers.size }}</small></button>
+      <button type="button" data-type="conferences" aria-pressed="false">Conferences <small>{{ conferences.size }}</small></button>
+      <button type="button" data-type="manuscripts" aria-pressed="false">Journals <small>{{ journals.size }}</small></button>
     </div>
-  </article>
-  {% endfor %}
+    <label class="search"><svg aria-hidden="true"><use href="#zoom"/></svg><input type="search" placeholder="Title, author, venue or year" aria-label="Search by title, author, venue or year"></label>
+  </div>
+  <p class="sr-only" id="count" role="status"></p>
+  <div class="paper-list">
+    {% for paper in papers %}
+      {% assign paper_key = paper.slug | downcase %}
+      {% assign note = site.data.paper_notes[paper_key] %}
+      <article class="paper-row" data-kind="{{ paper.category | escape }}" data-short="{{ paper.short_title | escape }}" id="{{ paper_key | escape }}">
+        {% include afterglow/paper-figure.html paper=paper %}
+        <div>
+          {% include afterglow/paper-meta.html paper=paper %}
+          <h2><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h2>
+          {% include afterglow/paper-authors.html paper=paper %}
+          <p class="summary">{{ note.summary | default: paper.excerpt | strip_html | escape }}</p>
+          <div class="row-links">
+            <a class="more" href="{{ paper.url | relative_url }}" aria-label="Details for {{ paper.short_title | default: paper.title | escape }}">Details →</a>
+            {% include afterglow/paper-links.html paper=paper %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+    <div class="empty" hidden>No matching papers. <button type="button">Show all papers</button></div>
+  </div>
+  <a class="switch-link" href="{{ site.author.googlescholar | escape }}" rel="noopener" target="_blank">Google Scholar ↗</a>
 </div>

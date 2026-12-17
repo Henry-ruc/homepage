@@ -167,6 +167,7 @@ exclude:
   - .asset-cache
   - .bundle
   - .github
+  - _designs
   - .jekyll-assets-cache
   - .sass-cache
   - assets/js/_main.js
@@ -265,7 +266,7 @@ defaults:
       path: ""
       type: publications
     values:
-      layout: single
+      layout: publication
       author_profile: true
       share: true
       comments: true
