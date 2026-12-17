@@ -50,10 +50,18 @@
       <h2 id="news-heading">News</h2>
       <ul class="news-list">
         <li><span class="news-date">Currently <span class="new-label">Now</span></span><p>Visiting the <a href="https://www.ox.ac.uk/">University of Oxford</a> with <a href="https://www.cs.ox.ac.uk/people/graham.cormode/">Graham Cormode</a>.</p></li>
+        {% assign paper_news = site.publications | where: 'featured_news', true | sort: 'date' | reverse %}
+        {% for paper in paper_news %}
+        {% if paper.publication_status == 'Accepted' %}
+        <li class="news-recognition"><span class="news-date">{{ paper.date | date: '%b %Y' }} <span class="new-label">New</span></span><p>Our paper on <a href="{{ paper.paperurl }}">{{ paper.short_title | default: paper.title }}</a> was accepted at {{ paper.venue }} {{ paper.venue_year }}.</p></li>
+        {% endif %}
+        {% endfor %}
         <li class="news-recognition"><span class="news-date">2026 <span class="new-label">New</span></span><p>Recognized as a <a href="https://neurips.cc/Conferences/2026/ProgramCommittee#main-reviewer">Top Reviewer</a> for the NeurIPS 2026 Main Track.</p></li>
-        {% assign latest_papers = site.publications | where: 'featured_news', true %}
-        {% for paper in latest_papers %}
-        <li><span class="news-date">{{ paper.date | date: '%b %Y' }} <span class="new-label">New</span></span><p><a href="{{ paper.paperurl }}">{{ paper.short_title | default: paper.title }}</a> in {{ paper.venue }}.</p></li>
+        {% for paper in paper_news %}
+        {% unless paper.publication_status == 'Accepted' %}
+        {% assign news_month = paper.date | date: '%b %Y' %}
+        <li><span class="news-date">{{ paper.issue_month | default: news_month }}</span><p><a href="{{ paper.paperurl }}">{{ paper.short_title | default: paper.title }}</a> in {{ paper.venue }}.</p></li>
+        {% endunless %}
         {% endfor %}
         <li><span class="news-date">2026</span><p>New work at <a href="https://openreview.net/forum?id=FKEHiHU4bN">ICLR</a> and <a href="https://arxiv.org/abs/2601.02019">SIGMOD</a>.</p></li>
         <li><span class="news-date">2024</span><p>Our sliding-window matrix sketching paper received a <span class="news-award">VLDB Best Paper Candidate Award</span>.</p></li>

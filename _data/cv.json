@@ -90,10 +90,10 @@
   "references": [],
   "publications": [
     {
-      "name": "Certified Streaming Updates for Machine Learning Models under Limited Throughput",
+      "name": "Certified Streaming Updates for Machine Learning Models Under Limited Throughput",
       "authors": "Dongxie Wen, Lu Yi, Fengtai Li, Shaoqiu Zhang, Xiao Zhang, Zhewei Wei.",
-      "publisher": "IEEE Transactions on Pattern Analysis and Machine Intelligence (Early Access).",
-      "releaseDate": "2026-08-26",
+      "publisher": "IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 48, no. 12, pp. 17624–17641, December 2026.",
+      "releaseDate": "2026-12",
       "website": "https://ieeexplore.ieee.org/document/11667818",
       "doi": "10.1109/TPAMI.2026.3727989"
     },
